@@ -16,6 +16,11 @@ CutieWindow {
 			component: Qt.createComponent("Wifi.qml")
 		},
 		{
+			text: qsTr("Bluetooth"),
+			icon: "bluetooth-symbolic",
+			component: Qt.createComponent("Bluetooth.qml")
+		},
+		{
 			text: qsTr("Mobile Network"),
 			icon: "network-cellular-symbolic",
 			component: Qt.createComponent("MobileNetwork.qml")

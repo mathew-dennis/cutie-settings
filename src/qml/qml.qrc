@@ -4,6 +4,7 @@
         <file>Wifi.qml</file>
         <file>SavedWifis.qml</file>
         <file>WifiPsk.qml</file>
+        <file>Bluetooth.qml</file>
         <file>About.qml</file>
         <file>Audio.qml</file>
         <file>Battery.qml</file>
