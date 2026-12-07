@@ -97,7 +97,7 @@ CutiePage {
 		}
 
 		CutieLabel {
-			visible: audioRow.visible || internetRow.visible
+			visible: audioRow.visible || callRow.visible || internetRow.visible
 			text: qsTr("Use for")
 			horizontalAlignment: Text.AlignLeft
 			Layout.leftMargin: 20
@@ -112,6 +112,15 @@ CutiePage {
 			description: qsTr("Used for playing music and other sound")
 			active: devicePage.device ? devicePage.device.audioConnected : false
 			onUserToggled: (on) => devicePage.device.setAudioEnabled(on)
+		}
+
+		UseForRow {
+			id: callRow
+			visible: devicePage.device && devicePage.device.hasCallAudio
+			title: qsTr("Call audio")
+			description: qsTr("Used for phone calls")
+			active: devicePage.device ? devicePage.device.callAudioConnected : false
+			onUserToggled: (on) => devicePage.device.setCallAudioEnabled(on)
 		}
 
 		UseForRow {

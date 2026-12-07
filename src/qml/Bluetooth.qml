@@ -50,32 +50,43 @@ CutiePage {
 					}
 				}
 			}
-			CutieLabel {
-				visible: CutieBluetoothSettings.powered
-				text: qsTr("Devices")
-				horizontalAlignment: Text.AlignLeft
-				Layout.leftMargin: 20
-				Layout.rightMargin: 20
-				Layout.topMargin: 10
-				Layout.bottomMargin: 3
-			}
 		}
 
-		// Connected devices are listed first, then paired ones
-		delegate: CutieListItem {
-			icon.name: modelData.connected ? "bluetooth-active-symbolic" : "bluetooth-symbolic"
-			icon.color: Atmosphere.textColor
-			text: modelData.name
-			subText: modelData.busy ? qsTr("Working...")
-				: modelData.connected ? qsTr("Connected")
-				: modelData.paired ? qsTr("Paired") : ""
+		// The library lists connected devices first. The first device of each
+		// group gets a heading, like "Connected" and "Available" on the Wi-Fi page.
+		delegate: Column {
+			id: delegateItem
+			width: parent ? parent.width : 0
 
-			onClicked: {
-				if (modelData.paired) {
-					if (bluetoothPage.devicePage.status === Component.Ready)
-						mainWindow.pageStack.push(bluetoothPage.devicePage, {device: modelData});
-				} else {
-					modelData.pair();
+			property var previous: index > 0 ? CutieBluetoothSettings.devices[index - 1] : null
+			property bool firstOfGroup: !previous || previous.connected !== modelData.connected
+
+			CutieLabel {
+				visible: delegateItem.firstOfGroup
+				text: modelData.connected ? qsTr("Connected") : qsTr("Available")
+				horizontalAlignment: Text.AlignLeft
+				leftPadding: 20
+				rightPadding: 20
+				topPadding: 10
+				bottomPadding: 3
+			}
+
+			CutieListItem {
+				width: parent.width
+				icon.name: modelData.connected ? "bluetooth-active-symbolic" : "bluetooth-symbolic"
+				icon.color: Atmosphere.textColor
+				text: modelData.name
+				subText: modelData.busy ? qsTr("Working...")
+					: modelData.connected ? qsTr("Connected")
+					: modelData.paired ? qsTr("Paired") : ""
+
+				onClicked: {
+					if (modelData.paired) {
+						if (bluetoothPage.devicePage.status === Component.Ready)
+							mainWindow.pageStack.push(bluetoothPage.devicePage, {device: modelData});
+					} else {
+						modelData.pair();
+					}
 				}
 			}
 		}
